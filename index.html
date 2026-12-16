@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRMS - Menu Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">K</div><span>Kerala State Electricity Board Ltd.</span></div>
+    <div class="top-actions"><span class="ess-pill">ESS</span><span class="profile-label">Employee Self Service</span><span class="bell">♧</span><span class="avatar">A</span></div>
+  </header>
+  <aside class="sidebar">
+    <div class="side-icon">▦<small>Dashboard</small></div>
+    <div class="side-icon">♙<small>Master</small></div>
+    <div class="side-icon selected">♧<small>HR</small></div>
+    <div class="side-icon">▣<small>T&amp;A</small></div>
+    <div class="side-icon">♧<small>Leave</small></div>
+    <div class="side-icon">▥<small>Approval Hub</small></div>
+    <div class="side-icon">▣<small>Request &amp;<br>Expenses</small></div>
+    <div class="side-icon">♧<small>Certificates<br>Hub</small></div>
+    <div class="side-icon">▥<small>EWF</small></div>
+    <div class="side-icon">▥<small>GPF</small></div>
+    <div class="side-icon">▥<small>NPS</small></div>
+  </aside>
+  <aside class="module-nav">
+    <div class="module-title">♧ &nbsp; HR <span>‹‹</span></div>
+    <div class="module-item">Working Arrangement <b>›</b></div>
+    <div class="module-item">CTC Management <b>›</b></div>
+    <div class="module-item">Junior Senior Fixation <b>›</b></div>
+    <div class="module-item active-parent">Menu Management <b>⌄</b></div>
+    <div class="module-sub active-sub">● &nbsp; Menu Listing</div>
+  </aside>
+
+  <main class="main-content">
+    <section id="listingPage" class="page">
+      <div class="page-heading">
+        <h1>Menu Management</h1>
+        <button class="btn btn-primary" id="openCreate">＋ Create Menu</button>
+      </div>
+      <div class="filter-panel">
+        <div class="field">
+          <label for="levelFilter">Menu Level</label>
+          <select id="levelFilter">
+            <option value="">All</option><option>Main Menu</option><option>Sub Menu</option><option>Page</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter">
+            <option value="">All</option><option value="Active">Active</option><option value="Inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="field search-field">
+          <label for="searchInput">Search</label>
+          <input id="searchInput" type="search" placeholder="Search menu name">
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-primary" id="searchBtn">⌕ Search</button>
+          <button class="btn btn-light" id="resetBtn">↻ Reset</button>
+        </div>
+      </div>
+      <div class="table-top"><span id="recordCount">Showing 1–7 of 7</span><div class="pager"><button disabled>‹</button><button>›</button></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Menu Level</th><th>Main Menu</th><th>Sub Menu</th><th>Page</th><th>Status</th><th class="action-col">Actions</th>
+          </tr></thead>
+          <tbody id="menuRows"></tbody>
+        </table>
+        <div id="emptyState" class="empty-state hidden"><div class="empty-icon">⌕</div><strong>No data found</strong><span>There are no records matching your filters.</span></div>
+      </div>
+    </section>
+
+    <section id="formPage" class="page hidden">
+      <div class="page-heading">
+        <div><h1 id="formTitle">Create Menu</h1><div class="breadcrumb">Menu Management <span>›</span> <span id="breadcrumbCurrent">Create Menu</span></div></div>
+        <button class="btn btn-light" id="backToList">← Back to Listing</button>
+      </div>
+      <div class="form-card">
+        <div class="section-title">Menu Details</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="menuLevel">Menu Level <em>*</em></label>
+            <select id="menuLevel" required><option value="">Select Menu Level</option><option>Main Menu</option><option>Sub Menu</option><option>Page</option></select>
+          </div>
+          <div class="field parent-field hidden" id="parentField">
+            <label for="parentMenu">Main Menu <em>*</em></label>
+            <select id="parentMenu"><option value="">Select Main Menu</option></select>
+          </div>
+          <div class="field submenu-field hidden" id="submenuField">
+            <label for="subMenu">Sub Menu <em>*</em></label>
+            <select id="subMenu"><option value="">Select Sub Menu</option></select>
+          </div>
+          <div class="field">
+            <label for="menuName">Menu Name <em>*</em></label>
+            <input id="menuName" type="text" placeholder="Enter menu name" maxlength="150">
+          </div>
+          <div class="field">
+            <label for="service">Service <em>*</em></label>
+            <select id="service"><option value="">Select Service</option><option>HR</option><option>Certificates Hub</option><option>Attendance</option><option>GPF</option><option>NPS</option><option>Master</option></select>
+          </div>
+          <div class="field">
+            <label for="menuUrl">Menu URL</label>
+            <input id="menuUrl" type="text" placeholder="Enter menu URL">
+          </div>
+          <div class="field">
+            <label for="menuIcon">Menu Icon</label>
+            <input id="menuIcon" type="text" placeholder="Enter icon class/name">
+          </div>
+          <div class="field">
+            <label for="sortOrder">Sort Order</label>
+            <input id="sortOrder" type="number" min="0" placeholder="Enter sort order">
+          </div>
+          <div class="field">
+            <label for="processId">Process ID</label>
+            <input id="processId" type="number" min="0" placeholder="Optional">
+          </div>
+          <div class="field full-width">
+            <label for="description">Description</label>
+            <textarea id="description" rows="3" placeholder="Enter menu description"></textarea>
+          </div>
+        </div>
+        <div class="status-row">
+          <div><strong>Menu Status</strong><p>Inactive menus will not be displayed in navigation.</p></div>
+          <label class="switch"><input id="activeToggle" type="checkbox" checked><span class="slider"></span></label>
+          <span id="statusText" class="status-text active-text">Active</span>
+        </div>
+        <div class="form-footer">
+          <button class="btn btn-light" id="cancelForm">Cancel</button>
+          <button class="btn btn-primary" id="saveMenu">Save Menu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="./app.js?v=1" defer></script>
+</body>
+</html>
